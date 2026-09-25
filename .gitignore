@@ -23,8 +23,9 @@ outputs/
 # WorkBuddy 工作目录：工作笔记与记忆文件，含服务器信息与候选人姓名。
 .workbuddy/
 
-# 本地 Harness 依赖安装（280MB 第三方代码，非本项目源码）。
-harness/
+# 本地 Harness 依赖安装（280MB 第三方代码）。package.json / lock 要提交，
+# 部署时服务器靠它们在本机安装 AI 运行时，所以只排除依赖目录本身。
+harness/node_modules/
 
 # Python 缓存
 __pycache__/

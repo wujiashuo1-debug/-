@@ -42,6 +42,7 @@ cd "$(dirname "${BASH_SOURCE[0]}")/.."
 RSYNC_ARGS=(
   -az --human-readable
   # 只传源码。这些全都不传：
+  --exclude='.git/'           # 版本库元数据，服务器不需要，也没必要传上去
   --exclude='node_modules/'
   --exclude='.next/'
   --exclude='.local/'
