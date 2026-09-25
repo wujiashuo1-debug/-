@@ -1,0 +1,41 @@
+{
+  "name": "jia-plus-ai-recruitment",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test:auth": "node tests/auth.integration.mjs",
+    "test:workflow": "node tests/workflow.integration.mjs",
+    "test:harness": "node scripts/test-harness.mjs",
+    "data:clean": "node scripts/clean-legacy-data.mjs",
+    "test:intake": "node tests/intake.integration.mjs",
+    "test:notifications": "node tests/notifications.integration.mjs",
+    "test:activities": "node tests/interview-activities.integration.mjs",
+    "test:upload-client": "node tests/client-upload.mjs",
+    "test:accounts": "node tests/accounts.integration.mjs"
+  },
+  "dependencies": {
+    "@xmldom/xmldom": "^0.9.12",
+    "fflate": "^0.8.3",
+    "next": "^16.0.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.0.0",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "eslint": "^9.0.0",
+    "eslint-config-next": "^16.0.0",
+    "tailwindcss": "^4.0.0",
+    "typescript": "^5.0.0"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  }
+}

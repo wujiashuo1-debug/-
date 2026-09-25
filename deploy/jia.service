@@ -1,0 +1,31 @@
+[Unit]
+Description=Jia+ club AI recruitment site (Next.js)
+Documentation=file:/home/ubuntu/jia-recruitment/DEPLOY.md
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/home/ubuntu/jia-recruitment
+Environment=NODE_ENV=production
+Environment=PORT=3001
+# Harness 子进程需要 PATH；systemd 默认 PATH 很窄，给一份正常的。
+Environment=PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+# 直接调用 next，不经 npm，省一层进程并让退出码更干净。
+ExecStart=/usr/bin/node /home/ubuntu/jia-recruitment/node_modules/next/dist/bin/next start --port 3001
+
+Restart=always
+RestartSec=3
+# 评审会拉起 Harness 子进程，给它足够时间收尾。
+KillMode=mixed
+TimeoutStopSec=30
+LimitNOFILE=65535
+
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
